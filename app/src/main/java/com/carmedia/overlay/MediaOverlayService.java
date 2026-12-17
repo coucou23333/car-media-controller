@@ -38,7 +38,8 @@ public class MediaOverlayService extends Service implements MediaBridge.Listener
 
     private static final int NOTIF_ID = 1101;
     private static final String CHANNEL_ID = "car_media_overlay";
-    private static final int COVER_CORNER_DP = 10;
+    private static final int COVER_CORNER_DP = 8;
+    private static final int PANEL_RADIUS_DP = 20;
 
     public static volatile boolean running = false;
 
@@ -52,7 +53,6 @@ public class MediaOverlayService extends Service implements MediaBridge.Listener
 
     private ImageView coverView;
     private TextView titleView;
-    private TextView artistView;
 
     private MediaBridge bridge;
     private boolean attached;
@@ -146,7 +146,6 @@ public class MediaOverlayService extends Service implements MediaBridge.Listener
             // clipToOutline 的 XML 属性从 API 31 才有，这里用代码设置，保证 10 上也是圆角封面
             coverView.setClipToOutline(true);
             titleView = panel.findViewById(R.id.track_title);
-            artistView = panel.findViewById(R.id.track_artist);
 
             panelContent = panel.findViewById(R.id.panel_content);
             panelContent.setPivotX(0f);
@@ -201,9 +200,12 @@ public class MediaOverlayService extends Service implements MediaBridge.Listener
         int width = Math.max(1, Math.round(baseWidth * scale));
         int height = Math.max(1, Math.round(baseHeight * scale));
 
-        // 无卡片背景：透明度直接作用于整条内容
-        panel.setBackground(null);
-        panelContent.setAlpha(settings.opacityPercent / 100f);
+        // 胶囊背景：透明度只作用于底色，文字始终清晰
+        GradientDrawable capsule = new GradientDrawable();
+        capsule.setColor(Color.argb(Math.round(255f * settings.opacityPercent / 100f), 12, 15, 20));
+        capsule.setCornerRadius(dp(PANEL_RADIUS_DP));
+        panel.setBackground(capsule);
+        panelContent.setAlpha(1f);
 
         GradientDrawable coverBackground = new GradientDrawable();
         coverBackground.setColor(Color.rgb(39, 43, 49));
@@ -345,11 +347,14 @@ public class MediaOverlayService extends Service implements MediaBridge.Listener
             return;
         }
         if (state.hasTrack) {
-            titleView.setText(state.title);
-            artistView.setText(state.artist.isEmpty() ? state.album : state.artist);
+            String line = state.title;
+            if (!state.artist.isEmpty()) {
+                line = line + " · " + state.artist;
+            }
+            titleView.setText(line);
         } else {
-            titleView.setText(getString(R.string.hint_no_player));
-            artistView.setText(state.hint);
+            titleView.setText(state.hint == null || state.hint.isEmpty()
+                    ? getString(R.string.hint_no_player) : state.hint);
         }
 
         if (state.art != null) {
@@ -361,7 +366,7 @@ public class MediaOverlayService extends Service implements MediaBridge.Listener
             }
         } else if (lastArtHash != 0) {
             lastArtHash = 0;
-            coverView.setPadding(dp(10), dp(10), dp(10), dp(10));
+            coverView.setPadding(dp(6), dp(6), dp(6), dp(6));
             coverView.setImageResource(R.drawable.ic_cover_placeholder);
         }
 

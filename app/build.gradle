@@ -10,8 +10,8 @@ android {
         applicationId "com.carmedia.overlay"
         minSdk 29           // Android 10
         targetSdk 34        // Android 14
-        versionCode 4
-        versionName "1.3"
+        versionCode 5
+        versionName "1.4"
     }
 
     // 固定签名，保证后续版本可覆盖安装（keystore 随仓库提供，便于 GitHub Actions 自动出包）

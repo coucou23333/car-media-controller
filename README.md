@@ -1,18 +1,18 @@
 # 车机媒体控制器（CarMediaController）
 
-跟随车机上正在播放的播放器，以无背景长条悬浮显示 **专辑封面 / 歌名 / 歌手**。
+跟随车机上正在播放的播放器，以状态栏小胶囊悬浮显示 **专辑封面 / 歌名 · 歌手**。
 纯本地运行，不联网、不申请网络权限，无网络的车机同样可用。
 
 - 包名：`com.carmedia.overlay`
-- 版本：1.3（versionCode 4）
+- 版本：1.4（versionCode 5）
 - minSdk 29（Android 10） / targetSdk 34（Android 14）
-- 已编译产物：`CarMediaController-1.3.apk`（release 签名，可直接侧载；后续版本覆盖安装即可）
+- 已编译产物：`CarMediaController-1.4.apk`（release 签名，可直接侧载；后续版本覆盖安装即可）
 
 ## 下载与更新
 
-- 仓库根目录的 `CarMediaController-1.3.apk` 可直接下载安装。
+- 仓库根目录的 `CarMediaController-1.4.apk` 可直接下载安装。
 - 每次推送代码，GitHub Actions 会自动构建 release APK（Actions → build-apk → Artifacts）。
-- 打 tag（如 `v1.3`）会自动创建 Release 并附上 APK，分享给别人时发 Releases 页链接即可。
+- 打 tag（如 `v1.4`）会自动创建 Release 并附上 APK，分享给别人时发 Releases 页链接即可。
 - 所有版本使用同一签名（`keystore/carmedia.jks`，口令见 `app/build.gradle`），新版本能直接覆盖安装、设置与权限保留。
 - 发新版流程：改 `app/build.gradle` 里的 `versionCode`/`versionName` → 提交 → 打 tag → 推 tag。
 
@@ -56,7 +56,7 @@ app/build/outputs/apk/debug/app-debug.apk
 
 ```bash
 adb connect <车机IP>:5555        # 无线调试时
-adb install -r CarMediaController-1.3.apk
+adb install -r CarMediaController-1.4.apk
 ```
 
 方式 B（U 盘）：
