@@ -38,8 +38,7 @@ public class MediaOverlayService extends Service implements MediaBridge.Listener
 
     private static final int NOTIF_ID = 1101;
     private static final String CHANNEL_ID = "car_media_overlay";
-    private static final int PANEL_CORNER_DP = 18;
-    private static final int COVER_CORNER_DP = 14;
+    private static final int COVER_CORNER_DP = 10;
 
     public static volatile boolean running = false;
 
@@ -54,7 +53,6 @@ public class MediaOverlayService extends Service implements MediaBridge.Listener
     private ImageView coverView;
     private TextView titleView;
     private TextView artistView;
-    private ImageButton playButton;
 
     private MediaBridge bridge;
     private boolean attached;
@@ -149,26 +147,7 @@ public class MediaOverlayService extends Service implements MediaBridge.Listener
             coverView.setClipToOutline(true);
             titleView = panel.findViewById(R.id.track_title);
             artistView = panel.findViewById(R.id.track_artist);
-            playButton = panel.findViewById(R.id.btn_play);
 
-            bindControl(panel.findViewById(R.id.btn_prev), new Runnable() {
-                @Override
-                public void run() {
-                    bridge.previous();
-                }
-            });
-            bindControl(playButton, new Runnable() {
-                @Override
-                public void run() {
-                    bridge.togglePlayPause();
-                }
-            });
-            bindControl(panel.findViewById(R.id.btn_next), new Runnable() {
-                @Override
-                public void run() {
-                    bridge.next();
-                }
-            });
             panelContent = panel.findViewById(R.id.panel_content);
             panelContent.setPivotX(0f);
             panelContent.setPivotY(0f);
@@ -222,11 +201,9 @@ public class MediaOverlayService extends Service implements MediaBridge.Listener
         int width = Math.max(1, Math.round(baseWidth * scale));
         int height = Math.max(1, Math.round(baseHeight * scale));
 
-        GradientDrawable background = new GradientDrawable();
-        background.setColor(Color.argb(Math.round(255f * settings.opacityPercent / 100f), 18, 20, 23));
-        background.setCornerRadius(dp(PANEL_CORNER_DP));
-        background.setStroke(Math.max(1, dp(1)), Color.argb(31, 255, 255, 255));
-        panel.setBackground(background);
+        // 无卡片背景：透明度直接作用于整条内容
+        panel.setBackground(null);
+        panelContent.setAlpha(settings.opacityPercent / 100f);
 
         GradientDrawable coverBackground = new GradientDrawable();
         coverBackground.setColor(Color.rgb(39, 43, 49));
@@ -296,19 +273,6 @@ public class MediaOverlayService extends Service implements MediaBridge.Listener
         }
         attached = false;
         panel = null;
-    }
-
-    private void bindControl(View view, final Runnable action) {
-        if (view == null) {
-            return;
-        }
-        view.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-                action.run();
-            }
-        });
     }
 
     /** 关闭“固定位置”后，面板可用手指拖动 */
@@ -387,8 +351,6 @@ public class MediaOverlayService extends Service implements MediaBridge.Listener
             titleView.setText(getString(R.string.hint_no_player));
             artistView.setText(state.hint);
         }
-
-        playButton.setImageResource(state.playing ? R.drawable.ic_pause : R.drawable.ic_play);
 
         if (state.art != null) {
             int hash = state.art.hashCode();

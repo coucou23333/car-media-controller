@@ -3,7 +3,7 @@
     <string name="app_name">车机媒体控制</string>
 
     <string name="main_title">车机媒体控制器</string>
-    <string name="main_subtitle">跟随车机正在播放的播放器，显示封面、歌名、歌手，并支持上一首 / 播放暂停 / 下一首</string>
+    <string name="main_subtitle">跟随车机正在播放的播放器，显示封面、歌名、歌手</string>
 
     <string name="perm_notification_title">通知使用权</string>
     <string name="perm_notification_desc">用于读取播放器的媒体会话与 MediaStyle 通知，必须开启</string>
