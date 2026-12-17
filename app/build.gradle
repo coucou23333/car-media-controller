@@ -1,0 +1,52 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.carmedia.overlay'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.carmedia.overlay"
+        minSdk 29           // Android 10
+        targetSdk 34        // Android 14
+        versionCode 3
+        versionName "1.2"
+    }
+
+    // 固定签名，保证后续版本可覆盖安装（keystore 随仓库提供，便于 GitHub Actions 自动出包）
+    signingConfigs {
+        carmedia {
+            storeFile rootProject.file("keystore/carmedia.jks")
+            storePassword "carmedia123"
+            keyAlias "carmedia"
+            keyPassword "carmedia123"
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+            signingConfig signingConfigs.carmedia
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.carmedia
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+// 无第三方依赖：只用 Android Framework API，保证无网络环境也能运行
+dependencies {
+}

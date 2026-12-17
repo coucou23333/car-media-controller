@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">车机媒体控制</string>
+
+    <string name="main_title">车机媒体控制器</string>
+    <string name="main_subtitle">跟随车机正在播放的播放器，显示封面、歌名、歌手，并支持上一首 / 播放暂停 / 下一首</string>
+
+    <string name="perm_notification_title">通知使用权</string>
+    <string name="perm_notification_desc">用于读取播放器的媒体会话与 MediaStyle 通知，必须开启</string>
+    <string name="perm_overlay_title">悬浮窗权限</string>
+    <string name="perm_overlay_desc">用于在车机界面之上显示控制面板，必须开启</string>
+    <string name="perm_boot_title">自启动 / 后台运行</string>
+    <string name="perm_boot_desc">部分车机需在系统设置中允许本应用自启动，否则开机后不会自动恢复控制面板</string>
+
+    <string name="btn_grant_notification">去开启</string>
+    <string name="btn_grant_overlay">去开启</string>
+    <string name="btn_start">启动悬浮控制器</string>
+    <string name="btn_stop">停止</string>
+
+    <string name="status_on">已开启</string>
+    <string name="status_off">未开启</string>
+
+    <string name="preview_title">当前播放</string>
+    <string name="preview_none">暂无</string>
+
+    <string name="hint_need_overlay">需要开启悬浮窗权限</string>
+    <string name="hint_no_player">未检测到正在播放的媒体</string>
+    <string name="hint_stopped">控制器未启动</string>
+
+    <string name="toast_overlay_first">请先开启悬浮窗权限</string>
+    <string name="toast_started">控制器已启动</string>
+    <string name="toast_stopped">控制器已停止</string>
+
+    <string name="overlay_notification_channel">悬浮控制器</string>
+    <string name="overlay_notification_title">车机媒体控制器运行中</string>
+    <string name="overlay_notification_text">悬浮控制面板已显示</string>
+    <string name="overlay_action_hide">隐藏面板</string>
+
+    <string name="cd_prev">上一首</string>
+    <string name="cd_play_pause">播放或暂停</string>
+    <string name="cd_next">下一首</string>
+    <string name="cd_close">关闭控制面板</string>
+    <string name="cd_cover">专辑封面</string>
+
+    <string name="footer_note">提示：本应用完全离线工作，不联网、不采集数据。若播放器切歌后面板不刷新，请在系统设置里确认通知使用权仍处于开启状态。</string>
+</resources>
